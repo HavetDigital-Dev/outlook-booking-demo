@@ -2,12 +2,12 @@ services:
   web:
     build: .
     restart: unless-stopped
-    # Port conteneur uniquement (pas de mapping host:container) — requis par Dokploy/Traefik
     ports:
       - "80"
     environment:
       CALENDLY_URL: ${CALENDLY_URL:-}
     networks:
+      - default
       - dokploy-network
     labels:
       - traefik.enable=true
@@ -16,6 +16,13 @@ services:
       - traefik.http.routers.outlook-booking-demo.tls.certresolver=letsencrypt
       - traefik.http.services.outlook-booking-demo.loadbalancer.server.port=80
 
+# Subnet fixe = contourne "address pools fully subnetted"
 networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.250.77.0/24
+          gateway: 10.250.77.1
   dokploy-network:
     external: true

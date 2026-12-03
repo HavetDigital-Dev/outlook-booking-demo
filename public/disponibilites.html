@@ -10,7 +10,7 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=4" />
+    <link rel="stylesheet" href="/styles.css?v=5" />
   </head>
   <body data-page="disponibilites">
     <div class="bg-glow" aria-hidden="true"></div>
@@ -23,27 +23,18 @@
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="/" data-nav="accueil">Accueil</a>
         <a href="/disponibilites.html" data-nav="disponibilites">Disponibilités</a>
-        <a href="/equipe.html" data-nav="equipe">Équipe</a>
         <a href="/contact.html" data-nav="contact">Contact</a>
       </nav>
     </header>
 
     <main>
       <section class="page-hero">
-        <p class="kicker">Calendrier</p>
+        <p class="kicker">Agenda</p>
         <h1>Disponibilités</h1>
-        <p class="lead">
-          Sélectionnez un créneau libre. Après confirmation, le rendez-vous est
-          ajouté dans Outlook.
-        </p>
+        <p class="lead">Sélectionnez un créneau et validez votre rendez-vous.</p>
       </section>
 
       <section class="panel booking-panel">
-        <div class="section-head">
-          <h2>Réserver</h2>
-          <p>Calendrier synchronisé avec Outlook via Calendly.</p>
-        </div>
-
         <div id="booking-shell" class="booking-shell">
           <iframe
             id="booking-frame"
@@ -53,23 +44,19 @@
             allow="clipboard-write"
           ></iframe>
           <div id="booking-placeholder" class="placeholder" hidden>
-            <strong>Lien Calendly manquant</strong>
-            <p>
-              Dans Dokploy → Environment, ajoutez
-              <code>CALENDLY_URL</code> avec votre nouveau lien d’événement,
-              puis redéployez.
-            </p>
+            <strong>Agenda momentanément indisponible</strong>
+            <p>Réessayez dans quelques instants ou passez par la page Contact.</p>
           </div>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p><span data-brand>Plateforme RDV</span> · Outlook + Calendly</p>
+      <p><span data-brand>Plateforme RDV</span></p>
     </footer>
 
     <script src="/config.js"></script>
-    <script src="/nav.js?v=4"></script>
-    <script src="/app.js?v=4"></script>
+    <script src="/nav.js?v=5"></script>
+    <script src="/app.js?v=5"></script>
   </body>
 </html>

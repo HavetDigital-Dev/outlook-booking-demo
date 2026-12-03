@@ -4,15 +4,23 @@
   var url =
     (window.__APP_CONFIG__ && window.__APP_CONFIG__.calendlyUrl) || "";
 
+  if (!frame) return;
+
   url = String(url).trim();
 
   if (!url || url === "__CALENDLY_URL__") {
     frame.setAttribute("hidden", "true");
-    placeholder.hidden = false;
+    if (placeholder) {
+      placeholder.hidden = false;
+      placeholder.removeAttribute("hidden");
+      placeholder.style.display = "grid";
+    }
     return;
   }
 
   frame.src = url;
-  placeholder.hidden = true;
   frame.removeAttribute("hidden");
+  if (placeholder) {
+    placeholder.remove();
+  }
 })();

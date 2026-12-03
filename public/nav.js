@@ -1,4 +1,16 @@
 (function () {
+  var config = window.__APP_CONFIG__ || {};
+  var siteName = String(config.siteName || "").trim();
+  if (siteName && siteName !== "__SITE_NAME__") {
+    document.querySelectorAll("[data-brand]").forEach(function (el) {
+      el.textContent = siteName;
+    });
+    var title = document.querySelector("[data-brand-title]");
+    if (title) {
+      document.title = document.title.replace("Plateforme RDV", siteName);
+    }
+  }
+
   var page = document.body.getAttribute("data-page");
   var links = document.querySelectorAll("[data-nav]");
   var toggle = document.querySelector(".nav-toggle");

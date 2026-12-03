@@ -2,11 +2,19 @@
 set -eu
 
 CALENDLY_URL="${CALENDLY_URL:-}"
+SITE_NAME="${SITE_NAME:-Plateforme RDV}"
 
-# Escape characters that break JS string literals.
-escaped=$(printf '%s' "$CALENDLY_URL" | sed 's/\\/\\\\/g; s/"/\\"/g')
+escape_js() {
+  printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+}
 
-sed "s|__CALENDLY_URL__|${escaped}|g" /usr/share/nginx/html/config.js.template \
+escaped_url=$(escape_js "$CALENDLY_URL")
+escaped_name=$(escape_js "$SITE_NAME")
+
+sed \
+  -e "s|__CALENDLY_URL__|${escaped_url}|g" \
+  -e "s|__SITE_NAME__|${escaped_name}|g" \
+  /usr/share/nginx/html/config.js.template \
   > /usr/share/nginx/html/config.js
 
 exec nginx -g 'daemon off;'

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Équipe · Plateforme RDV</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css?v=4" />
+  </head>
+  <body data-page="equipe">
+    <div class="bg-glow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="/" data-brand>Plateforme RDV</a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        Menu
+      </button>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="/" data-nav="accueil">Accueil</a>
+        <a href="/disponibilites.html" data-nav="disponibilites">Disponibilités</a>
+        <a href="/equipe.html" data-nav="equipe">Équipe</a>
+        <a href="/contact.html" data-nav="contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <p class="kicker">Organisation</p>
+        <h1>Équipe & SDR</h1>
+        <p class="lead">
+          Les rendez-vous réservés sur la plateforme arrivent dans Outlook. Vous
+          pouvez ensuite partager le calendrier ou les invitations avec vos SDR.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Bonnes pratiques</h2>
+          <p>Pour que toute l’équipe suive les RDV.</p>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <h3>1. Un lien Calendly</h3>
+            <p>Connecté à Outlook, publié via <code>CALENDLY_URL</code>.</p>
+          </article>
+          <article>
+            <h3>2. Partage Outlook</h3>
+            <p>Partagez le calendrier en lecture ou modification aux SDR.</p>
+          </article>
+          <article>
+            <h3>3. Suivi commercial</h3>
+            <p>Chaque créneau réservé devient un événement exploitable.</p>
+          </article>
+        </div>
+        <div class="actions">
+          <a class="btn" href="/disponibilites.html">Ouvrir les disponibilités</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p><span data-brand>Plateforme RDV</span> · Outlook + Calendly</p>
+    </footer>
+
+    <script src="/config.js"></script>
+    <script src="/nav.js?v=4"></script>
+  </body>
+</html>

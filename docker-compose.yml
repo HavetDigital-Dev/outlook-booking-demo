@@ -6,6 +6,7 @@ services:
       - "80"
     environment:
       CALENDLY_URL: ${CALENDLY_URL:-}
+      SITE_NAME: ${SITE_NAME:-Plateforme RDV}
     networks:
       - default
       - dokploy-network

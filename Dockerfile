@@ -9,6 +9,7 @@ RUN chmod +x /docker-entrypoint.sh \
   && sed -i 's/\r$//' /docker-entrypoint.sh
 
 ENV CALENDLY_URL=""
+ENV SITE_NAME="Plateforme RDV"
 
 EXPOSE 80
 

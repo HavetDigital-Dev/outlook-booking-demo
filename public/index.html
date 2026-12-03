@@ -3,70 +3,72 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Accueil · Agenda RDV</title>
+    <title>Accueil · Plateforme RDV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=3" />
+    <link rel="stylesheet" href="/styles.css?v=4" />
   </head>
   <body data-page="accueil">
     <div class="bg-glow" aria-hidden="true"></div>
 
     <header class="site-header">
-      <a class="brand" href="/">Agenda RDV</a>
+      <a class="brand" href="/" data-brand>Plateforme RDV</a>
       <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
         Menu
       </button>
       <nav class="site-nav" aria-label="Navigation principale">
         <a href="/" data-nav="accueil">Accueil</a>
         <a href="/disponibilites.html" data-nav="disponibilites">Disponibilités</a>
+        <a href="/equipe.html" data-nav="equipe">Équipe</a>
         <a href="/contact.html" data-nav="contact">Contact</a>
       </nav>
     </header>
 
     <main>
       <section class="hero">
-        <p class="kicker">Calendrier synchronisé Outlook</p>
-        <h1>Réservez selon ma disponibilité réelle</h1>
+        <p class="kicker">Plateforme de prise de rendez-vous</p>
+        <h1 data-brand-title>Réservez un créneau selon nos disponibilités</h1>
         <p class="lead">
-          Ce site affiche mes créneaux libres. Chaque rendez-vous est ajouté
-          automatiquement dans mon calendrier Outlook.
+          Consultez le calendrier, choisissez un horaire libre, et le rendez-vous
+          est synchronisé automatiquement avec Outlook.
         </p>
         <div class="actions">
-          <a class="btn" href="/disponibilites.html">Voir le calendrier</a>
-          <a class="btn btn-secondary" href="/contact.html">Contact</a>
+          <a class="btn" href="/disponibilites.html">Prendre rendez-vous</a>
+          <a class="btn btn-secondary" href="/equipe.html">Voir l’équipe</a>
         </div>
       </section>
 
       <section class="panel">
         <div class="section-head">
-          <h2>Comment ça marche</h2>
-          <p>Un parcours simple pour vos visiteurs et pour l’équipe.</p>
+          <h2>Une plateforme simple</h2>
+          <p>Conçue pour vos sites et vos équipes commerciales.</p>
         </div>
         <div class="feature-grid">
           <article>
-            <h3>1. Disponibilités</h3>
-            <p>Les créneaux viennent de mon Outlook via Calendly.</p>
+            <h3>Calendrier live</h3>
+            <p>Les créneaux affichés viennent de la disponibilité Outlook.</p>
           </article>
           <article>
-            <h3>2. Réservation</h3>
-            <p>Le visiteur choisit un horaire et confirme en ligne.</p>
+            <h3>Réservation en 1 clic</h3>
+            <p>Le visiteur réserve sans échange d’emails interminable.</p>
           </article>
           <article>
-            <h3>3. Outlook</h3>
-            <p>Le RDV apparaît dans mon agenda, partageable avec les SDR.</p>
+            <h3>Partage SDR</h3>
+            <p>Les rendez-vous peuvent être suivis et partagés avec l’équipe.</p>
           </article>
         </div>
       </section>
     </main>
 
     <footer class="site-footer">
-      <p>Agenda RDV · demo Calendly + Outlook</p>
+      <p><span data-brand>Plateforme RDV</span> · Outlook + Calendly</p>
     </footer>
 
-    <script src="/nav.js?v=3"></script>
+    <script src="/config.js"></script>
+    <script src="/nav.js?v=4"></script>
   </body>
 </html>

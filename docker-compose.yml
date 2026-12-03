@@ -1,15 +1,21 @@
 services:
   web:
     build: .
-    expose:
+    restart: unless-stopped
+    # Port conteneur uniquement (pas de mapping host:container) — requis par Dokploy/Traefik
+    ports:
       - "80"
     environment:
-      # Lien public Calendly, ex: https://calendly.com/votre-nom/30min
       CALENDLY_URL: ${CALENDLY_URL:-}
-    restart: unless-stopped
+    networks:
+      - dokploy-network
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.outlook-booking-demo.rule=Host(`rdv.hdorbite.com`)
+      - traefik.http.routers.outlook-booking-demo.entrypoints=websecure
+      - traefik.http.routers.outlook-booking-demo.tls.certresolver=letsencrypt
+      - traefik.http.services.outlook-booking-demo.loadbalancer.server.port=80
 
-# Réutilise le réseau Dokploy existant (évite "address pools fully subnetted")
 networks:
-  default:
-    name: dokploy-network
+  dokploy-network:
     external: true

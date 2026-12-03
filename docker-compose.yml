@@ -7,14 +7,21 @@ services:
     environment:
       CALENDLY_URL: ${CALENDLY_URL:-}
     networks:
+      - default
       - dokploy-network
     labels:
       - traefik.enable=true
       - traefik.http.routers.outlook-booking-demo.rule=Host(`rdv.hdorbite.com`)
-      - traefik.http.routers.outlook-booking-demo.entrypoints=websecure
+      - traefik.http.routers.outlook-booking-demo.entrypoints=web,websecure
       - traefik.http.routers.outlook-booking-demo.tls.certResolver=letsencrypt
       - traefik.http.services.outlook-booking-demo.loadbalancer.server.port=80
 
 networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.250.77.0/24
+          gateway: 10.250.77.1
   dokploy-network:
     external: true

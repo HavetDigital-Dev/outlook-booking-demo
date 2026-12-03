@@ -1,13 +1,19 @@
 # Outlook Booking Demo (Calendly)
 
-Site de test minimal pour embarquer **Calendly** lié à un calendrier **Outlook personnel**, déployable sur **Dokploy**.
+Mini-site avec **navigation** (Accueil · Disponibilités · Contact) pour embarquer **Calendly** lié à un calendrier **Outlook personnel**, déployable sur **Dokploy**.
 
 Compatible avec un compte type `*@outlook.fr` (Microsoft Bookings ne marche pas sur Outlook perso).
 
+## Pages
+
+- `/` — Accueil
+- `/disponibilites.html` — calendrier / créneaux (iframe Calendly)
+- `/contact.html` — contact
+
 ## Comportement
 
-1. Le site affiche vos créneaux libres (via Calendly)
-2. Calendly lit la dispo de votre Outlook
+1. Le menu mène à la page Disponibilités
+2. Calendly lit la dispo Outlook
 3. Une réservation crée l’événement dans Outlook
 4. Le visiteur ne voit pas le détail de votre agenda
 

@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Demo RDV Outlook · Calendly</title>
+    <title>Accueil · Agenda RDV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,98 +12,61 @@
     />
     <link rel="stylesheet" href="/styles.css" />
   </head>
-  <body>
+  <body data-page="accueil">
     <div class="bg-glow" aria-hidden="true"></div>
 
-    <header class="top">
-      <p class="brand">Outlook Booking Demo</p>
-      <a class="ghost" href="#reserver">Réserver</a>
+    <header class="site-header">
+      <a class="brand" href="/">Agenda RDV</a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        Menu
+      </button>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="/" data-nav="accueil">Accueil</a>
+        <a href="/disponibilites.html" data-nav="disponibilites">Disponibilités</a>
+        <a href="/contact.html" data-nav="contact">Contact</a>
+      </nav>
     </header>
 
     <main>
       <section class="hero">
-        <p class="kicker">Test Dokploy · Calendly + Outlook</p>
-        <h1>Prenez rendez-vous selon ma disponibilité Outlook</h1>
+        <p class="kicker">Calendrier synchronisé Outlook</p>
+        <h1>Réservez selon ma disponibilité réelle</h1>
         <p class="lead">
-          Cette page embarque votre lien Calendly. Les créneaux libres viennent
-          de votre calendrier Outlook ; chaque réservation y est ajoutée
-          automatiquement.
+          Ce site affiche mes créneaux libres. Chaque rendez-vous est ajouté
+          automatiquement dans mon calendrier Outlook.
         </p>
         <div class="actions">
-          <a class="btn" href="#reserver">Voir les créneaux</a>
-          <a class="btn btn-secondary" href="#setup">Comment configurer</a>
+          <a class="btn" href="/disponibilites.html">Voir le calendrier</a>
+          <a class="btn btn-secondary" href="/contact.html">Contact</a>
         </div>
       </section>
 
-      <section id="reserver" class="booking">
+      <section class="panel">
         <div class="section-head">
-          <h2>Réserver un créneau</h2>
-          <p>
-            Si le cadre ci-dessous est vide, renseignez
-            <code>CALENDLY_URL</code> dans Dokploy (voir setup).
-          </p>
+          <h2>Comment ça marche</h2>
+          <p>Un parcours simple pour vos visiteurs et pour l’équipe.</p>
         </div>
-
-        <div id="booking-shell" class="booking-shell">
-          <iframe
-            id="booking-frame"
-            title="Calendly"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allow="clipboard-write"
-          ></iframe>
-          <div id="booking-placeholder" class="placeholder" hidden>
-            <strong>URL Calendly manquante</strong>
-            <p>
-              Créez un événement Calendly lié à Outlook, puis définissez
-              <code>CALENDLY_URL</code> (ex.
-              <code>https://calendly.com/votre-nom/30min</code>).
-            </p>
-          </div>
+        <div class="feature-grid">
+          <article>
+            <h3>1. Disponibilités</h3>
+            <p>Les créneaux viennent de mon Outlook via Calendly.</p>
+          </article>
+          <article>
+            <h3>2. Réservation</h3>
+            <p>Le visiteur choisit un horaire et confirme en ligne.</p>
+          </article>
+          <article>
+            <h3>3. Outlook</h3>
+            <p>Le RDV apparaît dans mon agenda, partageable avec les SDR.</p>
+          </article>
         </div>
-      </section>
-
-      <section id="setup" class="setup">
-        <div class="section-head">
-          <h2>Checklist de test</h2>
-          <p>Validez le flux complet en quelques minutes.</p>
-        </div>
-        <ol class="steps">
-          <li>
-            Créez un compte sur
-            <a href="https://calendly.com" target="_blank" rel="noreferrer"
-              >Calendly</a
-            >
-            (avec <code>myakine14@outlook.fr</code> ou un autre email).
-          </li>
-          <li>
-            Dans Calendly → <strong>Calendar connections</strong> → connectez
-            votre calendrier <strong>Outlook</strong>.
-          </li>
-          <li>
-            Créez un type d’événement (ex. « Appel 30 min »), copiez le lien
-            public.
-          </li>
-          <li>
-            Dans Dokploy, mettez ce lien dans
-            <code>CALENDLY_URL</code>, redéployez.
-          </li>
-          <li>
-            Réservez un créneau test ici, puis vérifiez qu’il apparaît dans
-            Outlook.
-          </li>
-        </ol>
       </section>
     </main>
 
-    <footer>
-      <p>
-        Demo pour Outlook perso via Calendly. Même logique que Bookings : dispo
-        → réservation → événement Outlook.
-      </p>
+    <footer class="site-footer">
+      <p>Agenda RDV · demo Calendly + Outlook</p>
     </footer>
 
-    <script src="/config.js"></script>
-    <script src="/app.js"></script>
+    <script src="/nav.js"></script>
   </body>
 </html>

@@ -11,6 +11,7 @@ services:
       - dokploy-network
     labels:
       - traefik.enable=true
+      - traefik.docker.network=dokploy-network
       - traefik.http.routers.outlook-booking-demo.rule=Host(`rdv.hdorbite.com`)
       - traefik.http.routers.outlook-booking-demo.entrypoints=web,websecure
       - traefik.http.routers.outlook-booking-demo.tls.certResolver=letsencrypt

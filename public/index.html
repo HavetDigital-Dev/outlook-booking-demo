@@ -3,20 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Prise de rendez-vous</title>
+    <title>Accueil · Plateforme RDV</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/styles.css?v=6" />
+    <link rel="stylesheet" href="/styles.css?v=7" />
   </head>
   <body data-page="accueil">
     <div class="bg-glow" aria-hidden="true"></div>
 
     <header class="site-header">
       <a class="brand" href="/" data-brand>Plateforme RDV</a>
+      <button class="nav-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+        Menu
+      </button>
+      <nav class="site-nav" aria-label="Navigation principale">
+        <a href="/" data-nav="accueil">Accueil</a>
+        <a href="/rendez-vous.html" data-nav="rdv">Rendez-vous</a>
+      </nav>
     </header>
 
     <main>
@@ -24,24 +31,11 @@
         <p class="kicker">Prise de rendez-vous</p>
         <h1>Planifions un échange</h1>
         <p class="lead">
-          Choisissez le créneau qui vous arrange. La confirmation est
-          immédiate.
+          Bienvenue. Choisissez un créneau selon les disponibilités, puis
+          confirmez votre rendez-vous en quelques secondes.
         </p>
-      </section>
-
-      <section class="panel booking-panel">
-        <div id="booking-shell" class="booking-shell">
-          <iframe
-            id="booking-frame"
-            title="Calendrier de disponibilité"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allow="clipboard-write"
-          ></iframe>
-          <div id="booking-placeholder" class="placeholder" hidden>
-            <strong>Agenda momentanément indisponible</strong>
-            <p>Réessayez dans quelques instants.</p>
-          </div>
+        <div class="actions">
+          <a class="btn" href="/rendez-vous.html">Prendre rendez-vous</a>
         </div>
       </section>
     </main>
@@ -51,7 +45,6 @@
     </footer>
 
     <script src="/config.js"></script>
-    <script src="/nav.js?v=6"></script>
-    <script src="/app.js?v=6"></script>
+    <script src="/nav.js?v=7"></script>
   </body>
 </html>

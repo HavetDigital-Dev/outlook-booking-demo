@@ -7,9 +7,9 @@ services:
       # Lien public Calendly, ex: https://calendly.com/votre-nom/30min
       CALENDLY_URL: ${CALENDLY_URL:-}
     restart: unless-stopped
-    networks:
-      - dokploy-network
 
+# Réutilise le réseau Dokploy existant (évite "address pools fully subnetted")
 networks:
-  dokploy-network:
+  default:
+    name: dokploy-network
     external: true

@@ -1,11 +1,15 @@
 services:
   web:
     build: .
-    ports:
-      - "8080:80"
+    expose:
+      - "80"
     environment:
       # Lien public Calendly, ex: https://calendly.com/votre-nom/30min
       CALENDLY_URL: ${CALENDLY_URL:-}
     restart: unless-stopped
-    # Évite de créer un réseau Compose dédié (erreur "address pools fully subnetted" sur Dokploy)
-    network_mode: bridge
+    networks:
+      - dokploy-network
+
+networks:
+  dokploy-network:
+    external: true
